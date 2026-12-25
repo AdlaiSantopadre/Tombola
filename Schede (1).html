@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#104d37">
+<title>Tombola – Le mie schede</title>
+<style>
+:root{color-scheme:light;--green:#176449;--deep:#104d37;--ink:#19392d;--paper:#f8f6ef;--line:#d5dfd3;--muted:#62766b;--gold:#ffda80;--gold-ink:#614400;--white:#fff}
+*{box-sizing:border-box}html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.35;color:var(--ink);background:var(--paper);font-size:16px;-webkit-text-size-adjust:100%}body{margin:0}button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #c99729;outline-offset:3px}button:disabled{cursor:default}h1,h2,p{margin:0}h1{font-size:clamp(25px,6.8vw,40px);font-weight:780;letter-spacing:-.04em}h2{font-size:18px;line-height:1.3}small{font-size:12px}button[hidden],section[hidden],div[hidden],p[hidden]{display:none!important}.app{max-width:780px;margin:0 auto;min-height:100dvh;padding:14px max(10px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}.header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 2px 15px}.header p{font-size:13px;color:var(--muted);margin-top:3px}.turn-pill{padding:7px 10px;background:#e4ede3;border-radius:99px;color:var(--deep);font-size:13px;font-weight:750;white-space:nowrap}.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:13px;margin:0 0 12px}.panel p{font-size:13px;color:var(--muted);margin-top:5px}.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}.pair-button{border:1px solid #cdd9ce;background:#f8faf6;color:var(--ink);border-radius:12px;padding:11px 5px 9px;min-height:75px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.pair-button b{font-size:15px}.pair-button small{color:var(--muted);font-size:11px}.pair-button[aria-pressed=true]{border:2px solid var(--green);background:#dcebdd;padding:10px 4px 8px;box-shadow:0 0 0 1px var(--green)}.pair-button[aria-pressed=true] small{color:var(--deep)}.pair-line{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:6px 1px 9px}.pair-line strong{font-size:18px}.pair-meta{font-size:12px;color:var(--muted)}.primary,.secondary{width:100%;border-radius:11px;min-height:48px;padding:11px 12px;font-size:15px;font-weight:700}.primary{background:var(--green);color:white;border:1px solid var(--green)}.primary:active{background:var(--deep)}.primary:disabled{opacity:.5}.secondary{background:white;color:var(--deep);border:1px solid #c5d5c7}.secondary:disabled{opacity:.5}.preview-note{font-size:12px;color:var(--muted);margin:7px 0 10px}.cards{display:grid;gap:12px}.ticket{border:1px solid var(--line);border-radius:15px;background:white;padding:10px 8px 11px;box-shadow:0 2px 8px #17452e08;overflow:hidden}.ticket.is-full{border:2px solid #bb8d1c;background:#fff9e4;padding:9px 7px 10px}.ticket-head{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:0 2px 8px}.ticket-id{font-size:17px;font-weight:800;letter-spacing:-.02em}.ticket-count{font-size:12px;color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums}.ticket-full{background:var(--gold);color:var(--gold-ink);padding:3px 7px;border-radius:6px;font-size:12px;font-weight:850}.ticket-head-right{display:flex;align-items:center;gap:5px}.cols,.ticket-row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}.cols{margin:0 0 4px;padding:0 1px}.cols span{font-size:9px;letter-spacing:-.05em;text-align:center;color:#718177;white-space:nowrap}.ticket-row{border:1px solid transparent;border-radius:8px;padding:2px 0;margin:3px 0;transition:border-color .15s,background .15s}.ticket-row.row-cinquina{border-color:#b9891e;background:#fff0c8;padding:2px 0}.cell{display:flex;align-items:center;justify-content:center;min-width:0;min-height:clamp(41px,13vw,58px);border:1px solid #d6e0d4;border-radius:7px;font-size:clamp(17px,5.9vw,28px);font-weight:800;font-variant-numeric:tabular-nums;color:#244333;background:#f8faf5;padding:0;position:relative;line-height:1;user-select:none}.cell.empty{background:#e8ede7;border-color:#e8ede7;color:transparent}.cell.marked{background:var(--green);border-color:var(--green);color:#fff}.cell.marked::after{content:"";position:absolute;right:3px;top:3px;width:5px;height:5px;border-radius:50%;background:#c9e7ce}.cell.marked:active{background:var(--deep)}.cell:not(.marked):active{background:#dcebdd}.row-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:7px}.row-chip{border-radius:7px;background:#edf1eb;color:#516959;padding:6px 3px;text-align:center;font-size:11px;font-weight:650;min-width:0;white-space:nowrap}.row-chip.active{background:#e1eee0;color:#125437}.row-chip.cinquina{background:var(--gold);color:var(--gold-ink);font-weight:800}.instructions{color:#5d7164;font-size:13px;line-height:1.45;margin:7px 1px 13px}.notice{border-radius:12px;padding:11px 12px;background:#e5eee2;border:1px solid #cbdcc8;color:var(--deep);font-size:13px;margin-bottom:12px;min-height:43px;overflow-wrap:anywhere}.notice.win{background:#fff0c5;border-color:#e3c16e;color:#674500;font-weight:750}.notice.storage{background:#fff3dc;border-color:#e5c688;color:#76510d;margin-top:12px;margin-bottom:0}.game-head{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;padding:5px 1px 11px;flex-wrap:wrap}.game-head strong{display:block;font-size:20px}.game-head .muted{font-size:12px;color:var(--muted);margin-top:2px}.lock-pill{font-size:12px;font-weight:700;background:#e5eee2;color:var(--deep);padding:6px 9px;border-radius:7px}.foot{margin-top:14px;display:grid;gap:9px}.foot p{font-size:12px;color:var(--muted);padding:0 1px}.screen-reader-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0} @media(min-width:650px){.app{padding:20px 20px 30px}.cards{grid-template-columns:1fr 1fr}.cols span{font-size:10px}.cell{min-height:56px;font-size:22px}.ticket{padding:13px 10px}.row-chip{font-size:12px}}
+@media(max-width:350px){.app{padding-left:6px;padding-right:6px}.ticket{padding-left:6px;padding-right:6px}.cell{border-radius:5px;font-size:17px}.cols,.ticket-row{gap:2px}.row-chip{font-size:10px}.cols span{font-size:8px}}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <header class="header"><div><h1>Le mie schede</h1><p>Tombola · 3 turni</p></div><span class="turn-pill" id="turnBadge">Prima del gioco</span></header>
+  <section id="choose">
+    <div class="panel"><h2>Scegli una coppia</h2><p>Accordati con gli altri giocatori: ciascuno deve scegliere una coppia diversa.</p><div class="pairs" id="pairGrid"></div></div>
+    <section id="preview" hidden><div class="pair-line"><div><strong id="previewTitle"></strong><div class="pair-meta" id="previewMeta"></div></div></div><div class="cards" id="previewCards"></div><p class="preview-note">La conferma blocca queste due schede per i tre turni.</p><button class="primary" id="confirmPair" type="button">Conferma coppia</button></section>
+  </section>
+  <section id="game" hidden>
+    <div class="game-head"><div><strong id="gameTitle"></strong><div class="muted" id="gameMeta"></div></div><span class="lock-pill">Coppia confermata</span></div>
+    <p class="instructions"><strong>Premi del turno:</strong> ambo, cinquina, tombola 1, tombola 2.</p>
+    <p class="instructions">Tocca un numero estratto per segnarlo. Toccalo di nuovo per correggere. Se compare in entrambe le schede, si aggiorna automaticamente su tutte e due.</p>
+    <div class="notice" role="status" aria-live="polite" id="notice">Pronto per il primo turno.</div>
+    <div class="cards" id="gameCards"></div>
+    <div class="foot"><button type="button" class="secondary" id="nextTurn">Inizia turno 2</button><p id="turnNote">Il cambio di turno azzera solo le marcature: le schede restano le stesse.</p><p>Le tombole vengono numerate da chi conduce il gioco, secondo l’ordine delle dichiarazioni.</p></div>
+    <p class="notice storage" id="storageWarning" hidden></p>
+  </section>
+</main>
+<script>
+'use strict';
+(() => {
+  // Tutte le coppie sono fisse: nessun generatore viene eseguito sul telefono.
+  const PAIRS = [{"id":1,"a":[[null,null,20,30,null,53,null,70,82],[1,14,null,32,null,59,null,73,null],[null,17,null,33,49,null,64,78,null]],"b":[[2,null,25,null,41,null,60,null,80],[9,14,null,31,42,null,null,null,85],[null,19,null,null,49,58,null,79,90]],"aId":"A1","bId":"B5","distinct":28},{"id":2,"a":[[null,12,null,34,43,52,null,null,80],[null,null,29,36,null,null,68,72,83],[4,null,null,38,null,null,69,77,90]],"b":[[7,17,24,null,40,null,null,null,87],[null,18,26,33,44,null,null,71,null],[null,null,27,null,47,59,61,77,null]],"aId":"A2","bId":"B6","distinct":29},{"id":3,"a":[[null,null,null,39,42,50,67,null,81],[null,10,25,null,null,54,null,79,84],[5,19,null,null,45,55,null,null,86]],"b":[[1,10,null,34,null,52,null,72,null],[8,11,null,null,null,55,null,73,82],[null,null,28,null,43,56,66,null,89]],"aId":"A3","bId":"B4","distinct":28},{"id":4,"a":[[3,15,null,35,null,51,null,76,null],[6,16,27,null,44,57,null,null,null],[8,18,null,null,48,null,65,null,87]],"b":[[null,12,null,37,46,54,null,null,81],[3,null,20,null,null,null,63,70,83],[4,null,null,38,null,57,69,null,88]],"aId":"A4","bId":"B3","distinct":28},{"id":5,"a":[[null,11,22,null,40,null,null,74,88],[null,null,24,null,41,56,61,null,89],[7,null,28,31,46,null,66,null,null]],"b":[[null,null,21,30,null,50,64,76,null],[6,13,23,null,45,null,65,null,null],[null,15,29,36,null,null,null,78,86]],"aId":"A5","bId":"B2","distinct":30},{"id":6,"a":[[2,13,21,null,null,null,60,null,85],[null,null,23,37,null,58,62,71,null],[9,null,26,null,47,null,63,75,null]],"b":[[5,null,null,32,null,51,62,74,null],[null,16,null,35,48,53,67,null,null],[null,null,22,39,null,null,68,75,84]],"aId":"A6","bId":"B1","distinct":28}];
+  const DECK_ID = 'b0a5d83e5812';
+  const KEY = 'tombola-schede-v1-'+DECK_ID;
+  const $ = id => document.getElementById(id);
+  const values = card => card.flat().filter(Number.isInteger);
+  const cardsOf = p => [{id:p.aId,rows:p.a},{id:p.bId,rows:p.b}];
+  const allowed = p => new Set([...values(p.a),...values(p.b)]);
+  const getPair = id => PAIRS.find(p=>p.id===id);
+  function normalize(o){
+    if(!o || o.deck!==DECK_ID || !Number.isInteger(o.pair) || !getPair(o.pair) || !Number.isInteger(o.turn) || o.turn<1 || o.turn>3 || !Array.isArray(o.marked))return null;
+    const valid=allowed(getPair(o.pair));
+    return {deck:DECK_ID,pair:o.pair,turn:o.turn,marked:[...new Set(o.marked.filter(n=>Number.isInteger(n)&&valid.has(n)))].sort((a,b)=>a-b),updated:Number(o.updated)||0};
+  }
+  function safeParse(s){try{return normalize(JSON.parse(s));}catch(e){return null;}}
+  function readStored(){try{return safeParse(window.localStorage.getItem(KEY));}catch(e){return null;}}
+  function readHash(){try{const prefix='#schede=';if(!location.hash.startsWith(prefix))return null;return safeParse(decodeURIComponent(location.hash.slice(prefix.length)));}catch(e){return null;}}
+  function readState(){const a=readStored(),b=readHash();if(a&&b){if(a.pair!==b.pair)return a;return a.updated>=b.updated?a:b;}return a||b;}
+  let state=readState(),selection=null,gameRefs=[];
+  function save(){
+    if(!state)return;
+    state.updated=Math.max(Date.now(),state.updated+1);const json=JSON.stringify(state);let stored=false,hashed=false;
+    try{window.localStorage.setItem(KEY,json);stored=window.localStorage.getItem(KEY)===json;}catch(e){}
+    try{const hash='#schede='+encodeURIComponent(json);try{history.replaceState(null,'',hash);}catch(e){location.hash=hash;}const recovered=readHash();hashed=!!recovered&&recovered.updated===state.updated&&recovered.pair===state.pair;}catch(e){}
+    const warn=$('storageWarning');warn.hidden=stored;
+    if(!stored)warn.textContent=hashed?'Il browser non consente il salvataggio locale. Mantieni aperta questa scheda del browser per conservare la partita.':'Salvataggio non disponibile in questo browser. Non chiudere né ricaricare la pagina durante i tre turni.';
+  }
+  function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=String(text);return node;}
+  function combination(n){return n===2?'Ambo':n===5?'Cinquina':'';}
+  function pairMeta(p){return `${p.aId} + ${p.bId} · ${p.distinct} numeri distinti`;}
+  function buildTicket(card,interactive){
+    const ticket=el('article','ticket');ticket.setAttribute('aria-label','Scheda '+card.id);
+    const head=el('div','ticket-head'),name=el('span','ticket-id','Scheda '+card.id),right=el('div','ticket-head-right'),count=el('span','ticket-count',interactive?'0/15':'15 numeri'),full=el('span','ticket-full','TOMBOLA');full.hidden=true;right.append(count,full);head.append(name,right);ticket.append(head);
+    const cols=el('div','cols');['1–9','10–19','20–29','30–39','40–49','50–59','60–69','70–79','80–90'].forEach(s=>cols.append(el('span','',s)));cols.setAttribute('aria-hidden','true');ticket.append(cols);
+    const rowRefs=[],cellRefs=[],chips=[];
+    for(let i=0;i<3;i++){
+      const row=el('div','ticket-row');row.setAttribute('aria-label',`Riga ${i+1}`);
+      for(const n of card.rows[i]){
+        if(n===null){const blank=el('div','cell empty','');blank.setAttribute('aria-hidden','true');row.append(blank);continue;}
+        const cell=el(interactive?'button':'div','cell',n);
+        if(interactive){cell.type='button';cell.dataset.value=String(n);cell.setAttribute('aria-pressed','false');cell.setAttribute('aria-label',`Numero ${n}, non segnato`);cell.addEventListener('click',()=>toggleNumber(n));cellRefs.push({n,cell});}
+        row.append(cell);
+      }
+      ticket.append(row);rowRefs.push(row);
+    }
+    if(interactive){const summary=el('div','row-summary');for(let i=0;i<3;i++){const chip=el('div','row-chip',`R${i+1} · 0/5`);summary.append(chip);chips.push(chip);}ticket.append(summary);}
+    return {ticket,card,count,full,rowRefs,cellRefs,chips};
+  }
+  function selectPair(id){
+    if(state)return;const p=getPair(id);if(!p)return;selection=id;
+    Array.from($('pairGrid').children).forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.pair)===id)));
+    $('previewTitle').textContent='Coppia '+id;$('previewMeta').textContent=pairMeta(p);$('confirmPair').textContent='Conferma coppia '+id;$('previewCards').replaceChildren(...cardsOf(p).map(c=>buildTicket(c,false).ticket));$('preview').hidden=false;
+  }
+  function buildSelection(){
+    $('pairGrid').replaceChildren();for(const p of PAIRS){const btn=el('button','pair-button');btn.type='button';btn.dataset.pair=String(p.id);btn.setAttribute('aria-pressed','false');btn.append(el('b','',`Coppia ${p.id}`),el('small','',`${p.aId} · ${p.bId}`),el('small','',`${p.distinct} distinti`));btn.addEventListener('click',()=>selectPair(p.id));$('pairGrid').append(btn);}
+  }
+  function lockPair(){
+    if(state||!selection)return;const p=getPair(selection);
+    if(!window.confirm(`Confermare la coppia ${p.id} (${p.aId} e ${p.bId})? Sarà mantenuta per tutti e tre i turni.`))return;
+    state={deck:DECK_ID,pair:p.id,turn:1,marked:[],updated:0};save();openGame('Pronto per il primo turno.');
+  }
+  function openGame(msg){
+    if(!state)return;const p=getPair(state.pair);$('choose').hidden=true;$('game').hidden=false;$('gameTitle').textContent='Coppia '+p.id;$('gameMeta').textContent=pairMeta(p);gameRefs=cardsOf(p).map(c=>buildTicket(c,true));$('gameCards').replaceChildren(...gameRefs.map(x=>x.ticket));render();save();showNotice(msg||`Turno ${state.turn} recuperato.`);
+  }
+  function rowsOf(card,marked){return card.rows.map(row=>row.reduce((c,n)=>c+(marked.has(n)?1:0),0));}
+  function render(){
+    if(!state)return;const marked=new Set(state.marked);$('turnBadge').textContent=`Turno ${state.turn} di 3`;$('nextTurn').textContent=state.turn<3?`Inizia turno ${state.turn+1}`:'Ultimo turno';$('nextTurn').disabled=state.turn>=3;$('turnNote').textContent=state.turn<3?'Il cambio di turno azzera solo le marcature: le schede restano le stesse.':'Turno conclusivo: la coppia resta bloccata.';
+    for(const ref of gameRefs){
+      const counts=rowsOf(ref.card,marked),total=counts.reduce((a,b)=>a+b,0);ref.count.textContent=`${total}/15`;ref.full.hidden=total!==15;ref.ticket.classList.toggle('is-full',total===15);
+      ref.cellRefs.forEach(({n,cell})=>{const on=marked.has(n);cell.classList.toggle('marked',on);cell.setAttribute('aria-pressed',String(on));cell.setAttribute('aria-label',`Numero ${n}, ${on?'segnato':'non segnato'}`);});
+      counts.forEach((n,i)=>{ref.rowRefs[i].classList.toggle('row-cinquina',n===5);ref.chips[i].textContent=combination(n)?`R${i+1} · ${combination(n)}`:`R${i+1} · ${n}/5`;ref.chips[i].classList.toggle('active',n>=2);ref.chips[i].classList.toggle('cinquina',n===5);});
+    }
+  }
+  function showNotice(text,win=false){const n=$('notice');n.textContent=text;n.classList.toggle('win',win);}
+  function toggleNumber(n){
+    if(!state||!allowed(getPair(state.pair)).has(n))return;const p=getPair(state.pair),before=new Set(state.marked),after=new Set(before),on=!before.has(n);if(on)after.add(n);else after.delete(n);
+    const achievements=[];if(on)for(const card of cardsOf(p)){const a=rowsOf(card,before),b=rowsOf(card,after);b.forEach((c,i)=>{if(c>a[i]&&combination(c))achievements.push(`${card.id}, riga ${i+1}: ${combination(c)}`);});if(b.every(x=>x===5)&&!a.every(x=>x===5))achievements.push(`${card.id}: TOMBOLA!`);}
+    state.marked=[...after].sort((a,b)=>a-b);save();render();if(achievements.length)showNotice(achievements.join(' · '),true);else{const copies=Number(values(p.a).includes(n))+Number(values(p.b).includes(n));showNotice(`Numero ${n} ${on?'segnato':'deselezionato'}${copies===2?' su entrambe le schede':''}.`);}
+  }
+  function nextTurn(){if(!state||state.turn>=3)return;if(!window.confirm(`Iniziare il turno ${state.turn+1}? Le marcature verranno azzerate, le due schede resteranno immutate.`))return;state.turn++;state.marked=[];save();render();showNotice(`Pronto per il turno ${state.turn}.`);}
+  $('confirmPair').addEventListener('click',lockPair);$('nextTurn').addEventListener('click',nextTurn);
+  buildSelection();if(state)openGame();
+})();
+</script>
+</body>
+</html>
